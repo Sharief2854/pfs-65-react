@@ -1,12 +1,13 @@
 import React, { useEffect, useState } from 'react'
-import { useParams } from 'react-router-dom'
+import { useNavigate, useParams } from 'react-router-dom'
 import axios from 'axios';
 
 function Details() {
 
     const[data,setData]=useState({})
 
-    let params=useParams();
+    const params=useParams();
+    const navigate=useNavigate();
 
     async function getData(){
         try{
@@ -15,6 +16,17 @@ function Details() {
         }
         catch(err){
             alert("something went wrong....")
+        }
+    }
+    async function deleteDoctor(){
+        try{
+            let res=await axios.delete(`http://localhost:3000/doctors/${params.id}`)
+            console.log(res);
+            alert("deleted....");
+            navigate(-1);
+        }
+        catch(err){
+            alert("some went wrong ....");
         }
     }
 
@@ -30,6 +42,8 @@ function Details() {
         <h1>{data.gender}</h1>
         <h1>{data.age}</h1>
         <h1>{data.salary}</h1>
+        <button onClick={deleteDoctor}>Delete</button>
+        <button onClick={()=>navigate(`/edit/${params.id}`)}>Edit</button>
     </div>
   )
 }

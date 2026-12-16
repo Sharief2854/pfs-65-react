@@ -4,9 +4,11 @@ import Card from './Card';
 function Demo() {
 
   const[products,setProducts]=useState([]);
+  const[loading,setLoading]=useState(false);
 
   async function getData(){
     try{
+      setLoading(true);
       let res=await fetch("http://localhost:3000/doctors");
       let data=await res.json();
       console.log(data);
@@ -14,6 +16,9 @@ function Demo() {
     }
     catch(err){
       alert("something went wrong");
+    }
+    finally{
+      setLoading(false);
     }
   }
 
@@ -30,7 +35,7 @@ function Demo() {
     <div>
           {/* <button onClick={getData}>getData</button> */}
           <div className='container'>
-            {newArr}
+            {loading==true?<h1>Loading</h1>:newArr}
           </div>
     </div>
   )
